@@ -1,6 +1,8 @@
 import { chromium } from 'playwright';
 
-const url = process.env.TERRITORY_SMOKE_URL || 'http://127.0.0.1:4173/rulers-of-russia/territory/';
+const detailUrl = new URL(process.env.TERRITORY_SMOKE_URL || 'http://127.0.0.1:4173/rulers-of-russia/territory/');
+detailUrl.searchParams.set('details','1');
+const url = detailUrl.href;
 const browser = await chromium.launch({
   headless: true,
   args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist']
