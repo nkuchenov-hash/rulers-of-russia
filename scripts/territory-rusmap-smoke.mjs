@@ -17,6 +17,7 @@ try {
     });
     try {
       const url = new URL(baseUrl);
+      url.searchParams.set('details','1');
       url.searchParams.set('year','1556');
       url.searchParams.set('month','12');
       const response = await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:45000});
