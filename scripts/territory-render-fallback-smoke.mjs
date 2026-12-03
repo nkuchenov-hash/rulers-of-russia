@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 
 const base = process.env.TERRITORY_SMOKE_URL ?? 'http://127.0.0.1:4173/rulers-of-russia/territory/';
 const url = new URL(base);
+url.searchParams.set('details','1');
 url.searchParams.set('year', '1988');
 url.searchParams.set('month', '7');
 const browser = await chromium.launch({headless:true,args:['--disable-webgl']});
@@ -41,6 +42,7 @@ try {
   await page.route('**/data/history-core/generated/month-index*.json', route =>
     route.fulfill({status:503,body:'Intentional month-index failure'}));
   const archive = new URL(base);
+  archive.searchParams.set('details','1');
   archive.searchParams.set('year', '882');
   archive.searchParams.set('month', '7');
   await page.goto(archive.href,{waitUntil:'domcontentloaded'});

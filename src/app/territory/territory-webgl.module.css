@@ -54,3 +54,57 @@
     font-size: 22px;
   }
 }
+
+
+/* Map-first default. The separate ?details=1 inspection view keeps the
+   full historical provenance and advanced tools available without overlaying
+   the atlas in the normal browsing experience. All fades are non-interactive. */
+.mobileYear{display:none}
+.page[data-territory-view="minimal"] .scene{height:100dvh;min-height:100svh}
+.page[data-territory-view="minimal"] .globeHost,
+.page[data-territory-view="minimal"] :global(.territory-flat-host){inset:0;min-height:0}
+.page[data-territory-view="minimal"] .topbar{height:64px;border:0;background:linear-gradient(to bottom,rgba(2,11,16,.91),transparent)}
+.page[data-territory-view="minimal"] .brand>span{width:36px;height:36px;font-size:21px}
+.page[data-territory-view="minimal"] .brand strong{font-size:19px}
+.page[data-territory-view="minimal"] .topActions button,
+.page[data-territory-view="minimal"] .zoomTools button,
+.page[data-territory-view="minimal"] .timelineHead button{background:rgba(3,14,19,.35);border-color:transparent;box-shadow:none}
+.page[data-territory-view="minimal"] .topActions .active{color:#e3c887;background:rgba(227,200,135,.13)}
+.page[data-territory-view="minimal"] .story{top:80px;max-width:min(360px,35vw);text-shadow:0 1px 5px #020b10}
+.page[data-territory-view="minimal"] .story small,
+.page[data-territory-view="minimal"] .story>div>b,
+.page[data-territory-view="minimal"] .story .evidenceStatus{display:none}
+.page[data-territory-view="minimal"] .story h1{font-size:28px}
+.page[data-territory-view="minimal"] .story .worldContextWarning{background:transparent;border:0;padding:0}
+.page[data-territory-view="minimal"] .zoomTools{top:80px;gap:4px}
+.page[data-territory-view="minimal"] .zoomTools button{width:44px;height:44px;min-height:44px;font-size:23px}
+.page[data-territory-view="minimal"] .timeline{left:0;right:0;bottom:0;border:0;border-radius:0;box-shadow:none;background:linear-gradient(to top,rgba(2,11,16,.96),rgba(2,11,16,.72) 48%,transparent)}
+.page[data-territory-view="minimal"] .timelineHead{height:68px}
+.page[data-territory-view="minimal"] .timelineHead span{display:none}
+.page[data-territory-view="minimal"] .eraJump select,
+.page[data-territory-view="minimal"] .timelineDate select{background:transparent;border-color:rgba(213,194,145,.18)}
+.page[data-territory-view="minimal"] .rulerWrap,
+.page[data-territory-view="minimal"] .ruler{height:48px}
+.page[data-territory-view="minimal"] .tick{top:10px}
+.page[data-territory-view="minimal"] .eventTick{top:5px;height:22px}
+.page[data-territory-view="minimal"] :global(.territory-flat-watermark){display:none}
+@media (max-width:720px),(orientation:landscape) and (max-width:980px) and (max-height:500px){
+  .page[data-territory-view="minimal"] .topbar,
+  .page[data-territory-view="minimal"] .story,
+  .page[data-territory-view="minimal"] .zoomTools,
+  .page[data-territory-view="minimal"] .globeHost > :global([data-territory-labels]),
+  .page[data-territory-view="minimal"] :global(.territory-flat-missing-history),
+  .page[data-territory-view="minimal"] :global(.territory-flat-provenance-details){display:none!important}
+  .page[data-territory-view="minimal"] .timeline{padding-bottom:env(safe-area-inset-bottom,0px);background:linear-gradient(to top,rgba(2,11,16,.9),rgba(2,11,16,.45) 55%,transparent)}
+  .page[data-territory-view="minimal"] .timelineHead{height:44px;display:flex;justify-content:center;align-items:center;padding:0}
+  .page[data-territory-view="minimal"] .timelineHead > :not(.mobileYear){display:none!important}
+  .page[data-territory-view="minimal"] .mobileYear{display:block;width:104px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:#e3c887;text-align:center;font:500 27px/1 Georgia,serif;font-variant-numeric:tabular-nums;outline-offset:-3px}
+  .page[data-territory-view="minimal"] .mobileYear:focus-visible{outline:1px solid #e3c887}
+  .page[data-territory-view="minimal"] .rulerWrap,.page[data-territory-view="minimal"] .ruler{height:32px;border-top:0}
+  .page[data-territory-view="minimal"] .tick{top:3px;height:8px}
+  .page[data-territory-view="minimal"] .majorTick{height:14px}
+  .page[data-territory-view="minimal"] .tick span{top:12px;font-size:11px}
+  .page[data-territory-view="minimal"] .eventTick{top:2px;height:14px;opacity:.55}
+  .page[data-territory-view="minimal"] .centerNeedle{width:1px;background:#e3c887;box-shadow:none}
+  .page[data-territory-view="minimal"] .centerNeedle:before{width:5px;height:5px;top:0;box-shadow:none}
+}

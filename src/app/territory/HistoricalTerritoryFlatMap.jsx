@@ -224,7 +224,7 @@ export function HistoricalTerritoryFlatMap({
     }
     ctx.globalAlpha=1;
 
-    if(camera.zoom>=1.5){
+    if(camera.zoom>=1.5&&!(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('details')!=='1'&&matchMedia('(max-width:720px),(orientation:landscape) and (max-width:980px) and (max-height:500px)').matches)){
       ctx.font=mobile?'600 12px Georgia,serif':'600 16px Georgia,serif';
       ctx.textAlign='center';
       ctx.textBaseline='middle';

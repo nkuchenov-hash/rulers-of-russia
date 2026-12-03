@@ -15,6 +15,7 @@ on:
       - 'scripts/territory-rusmap-smoke.mjs'
       - 'scripts/test-territory-chronology.mjs'
       - 'scripts/territory-mobile-accuracy-smoke.mjs'
+      - 'scripts/territory-minimal-interface-smoke.mjs'
       - 'scripts/territory-render-fallback-smoke.mjs'
       - 'scripts/verify-live-territory-deploy.mjs'
       - 'scripts/test-live-territory-deploy.mjs'
@@ -31,6 +32,7 @@ on:
       - 'scripts/territory-history-smoke.mjs'
       - 'scripts/test-territory-chronology.mjs'
       - 'scripts/territory-mobile-accuracy-smoke.mjs'
+      - 'scripts/territory-minimal-interface-smoke.mjs'
       - 'scripts/territory-render-fallback-smoke.mjs'
       - 'scripts/verify-live-territory-deploy.mjs'
       - 'scripts/test-live-territory-deploy.mjs'
@@ -163,6 +165,19 @@ jobs:
       - name: Verify historical navigation without a WebGL context
         if: github.event_name != 'workflow_run'
         run: node scripts/territory-render-fallback-smoke.mjs
+
+      - name: Verify the default minimal interface on desktop and phones
+        env:
+          TERRITORY_SMOKE_URL: ${{ github.event_name == 'workflow_run' && format('https://nkuchenov-hash.github.io/rulers-of-russia/territory/?minimal_smoke={0}', github.run_id) || '' }}
+        run: node scripts/territory-minimal-interface-smoke.mjs
+
+      - name: Upload real browser screenshots of the minimal interface
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: territory-minimal-interface-screenshots
+          path: tmp/territory-minimal-screenshots/*.png
+          if-no-files-found: warn
 
       - name: Execute current territory in Chromium
         env:
