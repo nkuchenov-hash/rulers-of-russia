@@ -84,7 +84,7 @@ const waitForHistoryStateStatus = async () => {
 };
 
 const waitForCurrentVerifiedTracks = async () => {
-  await page.waitForFunction(() => document.body?.innerText?.includes('проверенная госграница: 2'), null, { timeout: 8000 });
+  await page.waitForFunction(() => document.body?.innerText?.includes('границ с внутренней проверкой: 2'), null, { timeout: 8000 });
   await page.waitForFunction(() => document.body?.innerText?.includes('морское разграничение: 2'), null, { timeout: 8000 });
 };
 

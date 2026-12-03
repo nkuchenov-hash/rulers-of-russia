@@ -160,6 +160,10 @@ jobs:
           cat /tmp/territory-serve.log
           exit 1
 
+      - name: Verify historical navigation without a WebGL context
+        if: github.event_name != 'workflow_run'
+        run: node scripts/territory-render-fallback-smoke.mjs
+
       - name: Execute current territory in Chromium
         env:
           TERRITORY_SMOKE_URL: ${{ github.event_name == 'workflow_run' && format('https://nkuchenov-hash.github.io/rulers-of-russia/territory/?smoke={0}', github.run_id) || '' }}
@@ -178,10 +182,6 @@ jobs:
         env:
           TERRITORY_SMOKE_URL: ${{ github.event_name == 'workflow_run' && format('https://nkuchenov-hash.github.io/rulers-of-russia/territory/?mobile_smoke={0}', github.run_id) || '' }}
         run: node scripts/territory-mobile-accuracy-smoke.mjs
-
-      - name: Verify historical navigation without a WebGL context
-        if: github.event_name != 'workflow_run'
-        run: node scripts/territory-render-fallback-smoke.mjs
 
       - name: Show server log on failure
         if: failure() && github.event_name != 'workflow_run'
