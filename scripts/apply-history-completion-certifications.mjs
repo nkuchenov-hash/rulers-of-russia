@@ -96,5 +96,21 @@ index.certifiedReconstructionMonthCount=upgraded;
 index.completionCertificationPolicy=cert.policy;
 index.resolutionRule=`${index.resolutionRule} Remaining documentary-complete gaps may be promoted by completion-certifications.json only as document-corroborated reconstructions with explicit uncertainty; this does not claim surveyed precision.`;
 fs.writeFileSync(monthFile,JSON.stringify(index));
+
+const {months, ...metadata}=index;
+const browserRanges=[];
+let previousState;
+for (const {month, ...state} of months) {
+  const stateJson=JSON.stringify(state);
+  if (stateJson === previousState) {
+    browserRanges.at(-1).endMonth=month;
+  } else {
+    browserRanges.push({startMonth:month,endMonth:month,state});
+    previousState=stateJson;
+  }
+}
+fs.writeFileSync(path.join(dataRoot,'generated','month-index-browser.json'),JSON.stringify({
+  ...metadata,format:'month-state-ranges-v1',ranges:browserRanges,
+}));
 fs.writeFileSync(path.join(dataRoot,'generated','completion-certification-index.json'),JSON.stringify({schema_version:1,policy:cert.policy,monthlyRanges:ranges,spatialChanges:cert.spatialChangeCertifications??[],upgradedMonths:upgraded,certifiedGeometryStates:cache.size},null,2)+'\n');
 console.log(`History completion certifications applied: ${upgraded} months upgraded across ${cache.size} certified geometry states.`);

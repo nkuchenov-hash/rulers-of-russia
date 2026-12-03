@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {LineSegments2} from 'three/examples/jsm/lines/LineSegments2.js';
+import {decodeMonthIndex} from './monthIndexPayload.mjs';
 import {historicalGeometryCaveat} from './historicalGeometryCaveats.mjs';
 import {renderedWorldSnapshotYear} from './worldSnapshotCaptionYear.mjs';
 
@@ -15,7 +16,7 @@ import {renderedWorldSnapshotYear} from './worldSnapshotCaptionYear.mjs';
 const PATCH_KEY = Symbol.for('rulers-of-russia.map-historical-accuracy.v1');
 const STATE_KEY = Symbol.for('rulers-of-russia.map-historical-accuracy.state.v1');
 const LEGACY_MANIFEST_RE = /\/data\/territory\/archive\/manifest\.json(?:\?|$)/;
-const MONTH_INDEX_RE = /\/data\/history-core\/generated\/month-index\.json(?:\?|$)/;
+const MONTH_INDEX_RE = /\/data\/history-core\/generated\/month-index(?:-browser)?\.json(?:\?|$)/;
 const MATERIAL_UNCERTAINTY_METERS = 25000;
 const CAPTION_ATTR = 'data-history-accuracy-caption';
 const MOBILE_CAPTION_ATTR = 'data-history-mobile-caption';
@@ -240,7 +241,7 @@ if (typeof window !== 'undefined' && !window[PATCH_KEY]) {
     const response = await originalFetch(input, init);
     if (MONTH_INDEX_RE.test(url) && response.ok) {
       response.clone().json().then((payload) => {
-        state.monthIndex = payload;
+        state.monthIndex = decodeMonthIndex(payload);
         queueMicrotask(() => updateAccuracyCaption(state));
       }).catch(() => {});
     }

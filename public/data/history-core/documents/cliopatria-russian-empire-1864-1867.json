@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "id": "doc-cliopatria-russian-empire-1864-1867",
+      "sourceCollectionId": "cliopatria-seshat-historical-boundaries",
+      "title": "Russian Empire, 1864–1867: pinned Cliopatria capture",
+      "institution": "Cliopatria / Seshat Global History Databank",
+      "url": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "tier": "B1-russian-academic-interpretation",
+      "documentType": "historical-atlas",
+      "date": {
+        "original": "1864–1867",
+        "normalized": "1864/1867",
+        "precision": "range",
+        "calendar": "gregorian"
+      },
+      "authority": [
+        "Cliopatria / Seshat Global History Databank"
+      ],
+      "publicationCitation": "Cliopatria v0.2.0-compatible capture, feature 48, CC BY 4.0, archived in public/data/territory/archive/russian-empire.geojson.",
+      "notes": "Retrospective generalized land polygons. Territorial status and the legal cession date are corroborated using the treaty and exchange certificate. Component exclusion is a project modification."
+    }
+  ]
+}

@@ -163,7 +163,7 @@ try {
   if (!state.buttons.includes('Рельеф') || !state.buttons.includes('Государства')) {
     throw new Error(`Territory controls missing: ${JSON.stringify(state.buttons)}`);
   }
-  if (!historyRequests.some(requestUrl => requestUrl.includes('/data/history-core/generated/month-index.json'))) {
+  if (!historyRequests.some(requestUrl => /\/data\/history-core\/generated\/month-index(?:-browser)?\.json(?:\?|$)/.test(requestUrl))) {
     throw new Error(`Globe did not request History Core month index: ${JSON.stringify(historyRequests)}`);
   }
   if (!historyRequests.some(requestUrl => requestUrl.includes('/data/history-core/generated/verified-boundaries.json'))) {
@@ -181,7 +181,7 @@ try {
   if (!historyRequests.some(requestUrl => requestUrl.includes('/data/history-core/geometry/rf-dprk-territorial-sea-2013.geojson'))) {
     throw new Error(`Globe did not request DPRK state-border fragment: ${JSON.stringify(historyRequests)}`);
   }
-  if (!historyRequests.some(requestUrl => requestUrl.includes('/data/history-core/generated/') && !requestUrl.endsWith('/month-index.json') && !requestUrl.endsWith('/verified-boundaries.json'))) {
+  if (!historyRequests.some(requestUrl => requestUrl.includes('/data/history-core/generated/') && !/\/month-index(?:-browser)?\.json(?:\?|$)/.test(requestUrl) && !requestUrl.endsWith('/verified-boundaries.json'))) {
     throw new Error(`Globe did not request month-resolved History Core territory geometry: ${JSON.stringify(historyRequests)}`);
   }
   await monthSelect.selectOption('2');

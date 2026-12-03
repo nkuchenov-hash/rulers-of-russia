@@ -36,6 +36,18 @@ try {
   await loadedMonth('1988-08');
   assert.equal(await page.locator('select[aria-label="Месяц"]').inputValue(), '8');
   assert.ok(await flat.isVisible());
+  // Both the normal compact payload and the compatibility URL can fail.
+  // A dated archive must still retain the month selected by the user.
+  await page.route('**/data/history-core/generated/month-index*.json', route =>
+    route.fulfill({status:503,body:'Intentional month-index failure'}));
+  const archive = new URL(base);
+  archive.searchParams.set('year', '882');
+  archive.searchParams.set('month', '7');
+  await page.goto(archive.href,{waitUntil:'domcontentloaded'});
+  await loadedMonth('0882-07');
+  const source = page.locator('main aside').getByText('Архивная реконструкция за 882–883 гг.', {exact:false});
+  assert.equal(await source.count(), 1);
+
   console.log('WebGL fallback drew the flat map, preserved the selected historical month and restored it after reload.');
 } finally {
   await browser.close();
