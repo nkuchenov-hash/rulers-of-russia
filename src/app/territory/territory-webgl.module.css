@@ -19,3 +19,38 @@
 /* Evidence must remain readable even when the long descriptive paragraph is hidden on phones. */
 .story .evidenceStatus{display:block;max-width:520px;margin-top:8px;padding:7px 10px;border-left:2px solid #d7b96d;border-radius:0 6px 6px 0;background:rgba(2,12,16,.88);color:#f0dfb9;font:500 13px/1.4 system-ui,sans-serif;pointer-events:none}
 @media(max-width:720px){.story .evidenceStatus{display:block;max-width:min(70vw,340px);font-size:16px;line-height:1.4;padding:8px 10px}}
+
+/* Keep all four map controls above the timeline in short landscape viewports. */
+@media (orientation: landscape) and (max-width: 980px) and (max-height: 500px) {
+  .topbar { height: 64px; }
+  .globeHost { inset: 64px 0 112px; }
+  .story { top: 76px; max-width: min(48vw, 440px); }
+
+  .zoomTools {
+    top: 76px;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .timelineHead {
+    height: 58px;
+    grid-template-areas: 'prev title jump year next';
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) auto 44px;
+    grid-template-rows: auto;
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .timelineHead button { width: 44px; height: 44px; min-height: 44px; }
+  .timelineHead strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .timelineHead span { display: none; }
+  .timelineDate { flex-direction: row; align-items: center; gap: 6px; }
+  .rulerWrap, .ruler { height: 46px; }
+
+  .zoomTools button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    font-size: 22px;
+  }
+}

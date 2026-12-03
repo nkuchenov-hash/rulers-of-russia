@@ -9,6 +9,18 @@ export function historicalGeometryCaveat(date, monthState) {
   if (!Number.isInteger(date.year) || !Number.isInteger(date.month) || date.month < 1 || date.month > 12) return null;
   const key = `${String(date.year).padStart(4, '0')}-${String(date.month).padStart(2, '0')}`;
 
+  // The archived 1864–1867 feature still includes Sitka throughout
+  // December. History Core records legal cession on 20 June 1867,
+  // separately from the 18 October transfer ceremony.
+  if (key >= '1867-06' && key <= '1867-12'
+    && /(?:^|\/)russian-empire-b8502d05abdc\.geojson$/.test(String(monthState.geometryFile ?? ''))) {
+    return {
+      code: 'alaska-cession-contour-stale',
+      desktop: 'Контур 1864–1867 гг. по-прежнему включает Ситку и не отражает уступку Аляски по договору. Ратификациями обменялись 20 июня 1867 г., передача в Ситке состоялась 18 октября.',
+      mobile: 'Контур не отражает уступку Аляски в 1867 г.',
+    };
+  }
+
   // The 1462 Tornau Moscow contour is reused until 1504-12. These
   // independently documented acquisitions occurred AFTER its source date.
   // The National Atlas of Russia, vol. 1, documents the remaining Rostov
@@ -70,5 +82,24 @@ export function historicalGeometryCaveat(date, monthState) {
     code: 'muscovy-1505-reused',
     desktop: `Контур 1505 г. повторно используется для ${key}${changes}; соответствие выбранному месяцу независимо не подтверждено`,
     mobile: `Контур 1505 г. · ${missing.length ? `не отражены ${missing.join(', ')} · ` : ''}точность не подтверждена`,
+  };
+}
+
+const UN_CRIMEA = {label: 'ГА ООН 68/262', url: 'https://digitallibrary.un.org/record/767883/'};
+const UN_2022 = {label: 'ГА ООН ES-11/4', url: 'https://digitallibrary.un.org/record/3990673'};
+
+export function modernClaimDisclosure({year, month}, state) {
+  if (state?.polityId !== 'russian-federation' || state.track !== 'russian-legal-border') return null;
+  // These cutoffs identify the date at which History Core's Russian
+  // domestic-law outline starts depicting each group of claimed territories.
+  const selectedMonth = year * 12 + month;
+  if (selectedMonth < 2014 * 12 + 3) return null;
+  const claims2022 = selectedMonth >= 2022 * 12 + 10;
+  return {
+    shortText: 'Карта показывает российские территориальные притязания',
+    text: claims2022
+      ? 'Контур по законодательству РФ включает Крым, Севастополь, Донецкую, Луганскую, Запорожскую и Херсонскую области в пределах российских притязаний. Генеральная Ассамблея ООН подтвердила территориальную целостность Украины. Фактический контроль показанным контуром не определяется.'
+      : 'Контур по законодательству РФ включает Крым и Севастополь. Генеральная Ассамблея ООН подтвердила территориальную целостность Украины в международно признанных границах. Фактический контроль показанным контуром не определяется.',
+    sources: claims2022 ? [UN_CRIMEA, UN_2022] : [UN_CRIMEA],
   };
 }

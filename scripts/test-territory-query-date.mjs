@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseTerritoryQueryDate} from '../src/app/territory/territoryQueryDate.ts';
+import {parseTerritoryQueryDate, territoryDateUrl, territoryMonthEnd} from '../src/app/territory/territoryQueryDate.ts';
 
 const parse = search => parseTerritoryQueryDate(search, 862, 2026);
 assert.deepEqual(parse(''), {valid:true, year:2026, month:null});
@@ -19,3 +19,10 @@ for (const query of [
   assert.ok(result.error, query + ' must display a diagnostic');
 }
 console.log('Territory deep links reject unsupported, malformed and ambiguous dates instead of clamping them to another historical state.');
+
+const updated = territoryDateUrl('https://example.test/territory/?year=2026&test=keep#source', 862, 1);
+assert.equal(updated.href, 'https://example.test/territory/?year=862&test=keep&month=1#source');
+assert.deepEqual(parse(updated.search), {valid:true, year:862, month:1});
+assert.equal(territoryMonthEnd(862, 2), '0862-02-28');
+assert.equal(territoryMonthEnd(2000, 2), '2000-02-29');
+assert.equal(territoryMonthEnd(1867, 6), '1867-06-30');
