@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {historicalGeometryCaveat} from '../src/app/territory/historicalGeometryCaveats.mjs';
+import {historicalGeometryCaveat, modernClaimDisclosure} from '../src/app/territory/historicalGeometryCaveats.mjs';
 import {renderedWorldSnapshotYear} from '../src/app/territory/worldSnapshotCaptionYear.mjs';
 import {readFileSync} from 'node:fs';
 
@@ -117,3 +117,16 @@ assert.match(accuracyPatch, /if \(selected && snapshotYear !== null && snapshotY
   'an unknown world year must not be styled as an exact historical border');
 
 console.log('Historical geometry caveat and committed world-snapshot caption regressions passed');
+
+const domesticOutline = {polityId:'russian-federation', track:'russian-legal-border'};
+assert.equal(modernClaimDisclosure({year:2014,month:2}, domesticOutline), null);
+assert.deepEqual(modernClaimDisclosure({year:2014,month:3}, domesticOutline).sources.map(s=>s.label), ['ГА ООН 68/262']);
+assert.equal(modernClaimDisclosure({year:2022,month:9}, domesticOutline).sources.length, 1);
+assert.equal(modernClaimDisclosure({year:2022,month:10}, domesticOutline).sources.length, 2);
+assert.equal(modernClaimDisclosure({year:2026,month:12}, {...domesticOutline,track:'de-facto-control'}), null);
+
+const alaskaArchive = {status:'geometry-verified',geometryFile:'data/history-core/generated/certified/russian-empire-b8502d05abdc.geojson'};
+assert.equal(historicalGeometryCaveat({year:1867,month:5},alaskaArchive),null);
+assert.equal(historicalGeometryCaveat({year:1867,month:6},alaskaArchive).code,'alaska-cession-contour-stale');
+assert.equal(historicalGeometryCaveat({year:1867,month:12},alaskaArchive).code,'alaska-cession-contour-stale');
+assert.equal(historicalGeometryCaveat({year:1868,month:1},alaskaArchive),null);

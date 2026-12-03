@@ -76,7 +76,7 @@ async function accuracyCaption() {
 
 try {
   const changed1988 = await loadHistoricalDate(1988, 7);
-  await page.waitForFunction(() => document.body?.innerText?.includes('проверенная госграница: 4'), null, { timeout: 12000 });
+  await page.waitForFunction(() => document.body?.innerText?.includes('границ с внутренней проверкой: 4'), null, { timeout: 12000 });
   await page.waitForFunction(() => document.body?.innerText?.includes('морское разграничение: 6'), null, { timeout: 12000 });
   await page.waitForTimeout(1200);
 

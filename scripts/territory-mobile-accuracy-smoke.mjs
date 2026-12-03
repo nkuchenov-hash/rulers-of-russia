@@ -251,8 +251,11 @@ try {
     sourceGapTarget.searchParams.set('month', '7');
     const sourceGapResponse = await page.goto(sourceGapTarget.href, {waitUntil: 'domcontentloaded', timeout: 45000});
     assert(sourceGapResponse?.ok(), `mobile ${width}: 1400 HTTP ${sourceGapResponse?.status()}`);
+    // A provisional History Core outline can add its own role=note before
+    // the world-background warning. Address the latter specifically in both
+    // projections; keep the actual visibility and 16px checks unchanged.
     const visibleSourceWarning = expected => page.waitForFunction(expectedText => {
-      const note = document.querySelector('main aside [role="note"]');
+      const note = document.querySelector('main aside [role="note"][class*="worldContextWarning"]');
       if (!note?.textContent?.includes(expectedText)) return false;
       const box = note.getBoundingClientRect();
       const style = getComputedStyle(note);
@@ -262,7 +265,7 @@ try {
     await visibleSourceWarning('Тверское княжество и Псковская земля не выделены');
     // On phones the warning must be compact by default but expandable to the
     // original complete explanation, without losing source/date caveats.
-    const worldDetails = page.locator('main aside [role="note"] details');
+    const worldDetails = page.locator('main aside [role="note"][class*="worldContextWarning"] details');
     await worldDetails.locator('summary').waitFor({state: 'visible'});
     assert.equal(await worldDetails.evaluate(el => el.open), false,
       `mobile ${width}: world-source caveat should start collapsed`);
@@ -277,7 +280,7 @@ try {
       null, {timeout: 15000});
     await visibleSourceWarning('Тверское княжество и Псковская земля не выделены');
     const sourceWarningBounds = await page.evaluate(() => {
-      const note = document.querySelector('main aside [role="note"]');
+      const note = document.querySelector('main aside [role="note"][class*="worldContextWarning"]');
       const zoom = document.querySelector('main div[class*="zoomTools"]');
       return {
         right: note?.getBoundingClientRect().right,
@@ -298,7 +301,7 @@ try {
     const lateGapResponse = await page.goto(sourceGapTarget.href, {waitUntil: 'domcontentloaded', timeout: 45000});
     assert(lateGapResponse?.ok(), `mobile ${width}: 1490 HTTP ${lateGapResponse?.status()}`);
     await visibleSourceWarning('Псковская земля не выделена');
-    assert.doesNotMatch(await page.locator('main aside [role="note"]').innerText(),
+    assert.doesNotMatch(await page.locator('main aside [role="note"][class*="worldContextWarning"]').textContent(),
       /Тверское княжество/, `mobile ${width}: annexed Tver must not be listed in 1490 source warning`);
     await page.getByRole('button', {name: 'Показать плоскую карту'}).click();
     await page.waitForFunction(() =>
@@ -322,7 +325,7 @@ try {
       null, {timeout: 15000});
     await visibleSourceWarning('зависимый удел сохранялся до 1523 г.');
     const severskyBounds = await page.evaluate(() => ({
-      right: document.querySelector('main aside [role="note"]')?.getBoundingClientRect().right,
+      right: document.querySelector('main aside [role="note"][class*="worldContextWarning"]')?.getBoundingClientRect().right,
       zoomLeft: document.querySelector('main div[class*="zoomTools"]')?.getBoundingClientRect().left,
       documentWidth: document.documentElement.scrollWidth,
     }));
@@ -391,7 +394,7 @@ try {
       /Рязань \(1521\)/, `mobile ${width}: Ryazan warning lost in 2D`);
     await returnToGlobe('1521-09');
     await visibleSourceWarning('точная дата присоединения не установлена');
-    const ryazanDetails = page.locator('main aside [role="note"] details');
+    const ryazanDetails = page.locator('main aside [role="note"][class*="worldContextWarning"] details');
     assert.match(await ryazanDetails.locator('summary').innerText(),
       /Новгород-Северский, Псков, Рязань/,
       `mobile ${width}: Pskov and Ryazan missing from compact source caveat`);

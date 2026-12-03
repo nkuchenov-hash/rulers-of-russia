@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "id": "recipe-russian-empire-post-alaska-1867",
+      "fragmentId": "frag-russian-empire-post-alaska-1867",
+      "archivePath": "public/data/territory/archive/russian-empire.geojson",
+      "archiveBlobSha1": "b05fc0f9fa340897c84eff6f416fe7c01777b0d2",
+      "selector": {
+        "start_date": 1864,
+        "end_date": 1867
+      },
+      "output": "geometry/russian-empire-post-alaska-1867.geojson",
+      "track": "russian-legal-border",
+      "evidenceDocumentIds": [
+        "doc-alaska-cession-1867-usdos-frus",
+        "doc-alaska-cession-ratification-exchange-1867-loc",
+        "doc-cliopatria-russian-empire-1864-1867"
+      ],
+      "componentExclusions": [
+        {
+          "index": 0,
+          "expectedBbox": [
+            -169.5359344482422,
+            52.85536575317383,
+            -167.6189422607422,
+            53.732303619384766
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 1,
+          "expectedBbox": [
+            -167.49842834472656,
+            53.39456558227539,
+            -166.09796142578125,
+            54.07062530517578
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 2,
+          "expectedBbox": [
+            -166.46401977539062,
+            54.00291442871094,
+            -165.38096618652344,
+            54.4095458984375
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 3,
+          "expectedBbox": [
+            -133.37318420410156,
+            54.681121826171875,
+            -132.61228942871094,
+            55.225467681884766
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 4,
+          "expectedBbox": [
+            -160.42105102539062,
+            54.95309066772461,
+            -159.88754272460938,
+            55.29362487792969
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 5,
+          "expectedBbox": [
+            -159.8303680419922,
+            55.089229583740234,
+            -159.45144653320312,
+            55.29362487792969
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 6,
+          "expectedBbox": [
+            -161.0645751953125,
+            55.15733337402344,
+            -160.5187225341797,
+            55.36180877685547
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 7,
+          "expectedBbox": [
+            -155.8991241455078,
+            55.77145767211914,
+            -155.5202178955078,
+            55.97663879394531
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 8,
+          "expectedBbox": [
+            -155.0202178955078,
+            56.387733459472656,
+            -154.47012329101562,
+            56.662349700927734
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 9,
+          "expectedBbox": [
+            -154.32357788085938,
+            56.524986267089844,
+            -153.8619842529297,
+            56.731075286865234
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 10,
+          "expectedBbox": [
+            -154.99244689941406,
+            56.86860656738281,
+            -151.99020385742188,
+            58.66725540161133
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 11,
+          "expectedBbox": [
+            -167.69183349609375,
+            59.78459548950195,
+            -165.55311584472656,
+            60.48725891113281
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 12,
+          "expectedBbox": [
+            -147.51441955566406,
+            60.135501861572266,
+            -146.93846130371094,
+            60.416839599609375
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 14,
+          "expectedBbox": [
+            -146.82498168945312,
+            60.34645080566406,
+            -146.14303588867188,
+            60.557716369628906
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 15,
+          "expectedBbox": [
+            -168.43853759765625,
+            54.4095458984375,
+            -129.88446044921875,
+            71.42146301269531
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 16,
+          "expectedBbox": [
+            -170.33604431152344,
+            62.9758415222168,
+            -168.7186737060547,
+            63.55171203613281
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 17,
+          "expectedBbox": [
+            -170.30950927734375,
+            65.95866394042969,
+            -169.6361846923828,
+            66.25411987304688
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 40,
+          "expectedBbox": [
+            178.63455200195312,
+            51.37968063354492,
+            179.31309509277344,
+            51.64724349975586
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 41,
+          "expectedBbox": [
+            179.40011596679688,
+            51.84812545776367,
+            179.82798767089844,
+            52.0491943359375
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 42,
+          "expectedBbox": [
+            177.1051025390625,
+            51.78114318847656,
+            177.7006072998047,
+            52.11625671386719
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 44,
+          "expectedBbox": [
+            173.35260009765625,
+            52.31757736206055,
+            173.77877807617188,
+            52.51908493041992
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        },
+        {
+          "index": 45,
+          "expectedBbox": [
+            172.58055114746094,
+            52.78806686401367,
+            173.35264587402344,
+            53.124786376953125
+          ],
+          "evidenceDocumentId": "doc-alaska-cession-1867-usdos-frus",
+          "note": "Article I cedes the archived North American mainland and adjacent islands, including the Aleutian chain east of the treaty limit. This is a pinned land component of that archive, not a new surveyed coastline or maritime line."
+        }
+      ],
+      "controls": [
+        {
+          "id": "moscow",
+          "lonLat": [
+            37.6173,
+            55.7558
+          ],
+          "expected": "inside"
+        },
+        {
+          "id": "anadyr",
+          "lonLat": [
+            177.51,
+            64.73
+          ],
+          "expected": "inside"
+        },
+        {
+          "id": "petropavlovsk-kamchatsky",
+          "lonLat": [
+            158.64,
+            53.02
+          ],
+          "expected": "inside"
+        },
+        {
+          "id": "bering-island",
+          "lonLat": [
+            166.08,
+            55.07
+          ],
+          "expected": "inside"
+        },
+        {
+          "id": "sitka",
+          "lonLat": [
+            -135.33,
+            57.05
+          ],
+          "expected": "outside"
+        },
+        {
+          "id": "kodiak",
+          "lonLat": [
+            -152.64,
+            57.54
+          ],
+          "expected": "outside"
+        },
+        {
+          "id": "st-lawrence",
+          "lonLat": [
+            -170.01,
+            63.36
+          ],
+          "expected": "outside"
+        },
+        {
+          "id": "western-aleutian-source-component",
+          "lonLat": [
+            172.93,
+            52.95
+          ],
+          "expected": "outside"
+        },
+        {
+          "id": "kiska",
+          "lonLat": [
+            177.5,
+            52.02
+          ],
+          "expected": "outside"
+        }
+      ],
+      "note": "Removes only the documented cession components from the 1864–1867 archive. Date is sourced to the ratification exchange of 20 June 1867. The 18 October Sitka transfer ceremony is a separate event. Retained components remain a generalized historical reconstruction. No post-1867 territorial changes or modern administrative shapes are substituted."
+    }
+  ]
+}

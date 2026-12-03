@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "fragments": [
+    {
+      "id": "frag-russian-empire-post-alaska-1867",
+      "polityId": "russian-empire",
+      "track": "russian-legal-border",
+      "territorialModel": "mixed",
+      "evidenceDocumentIds": [
+        "doc-alaska-cession-1867-usdos-frus",
+        "doc-alaska-cession-ratification-exchange-1867-loc",
+        "doc-cliopatria-russian-empire-1864-1867"
+      ],
+      "reviewStatus": "geometry-verified",
+      "confidence": "low",
+      "role": "territory-area",
+      "geometryFile": "geometry/russian-empire-post-alaska-1867.geojson",
+      "uncertaintyMeters": 180000,
+      "derivationNote": "Archive feature 48 with only the ceded North American and Aleutian components excluded. Exact bounding boxes and an archive blob hash pin each exclusion."
+    }
+  ],
+  "baseStates": [
+    {
+      "id": "base-russian-empire-post-alaska-1867",
+      "polityId": "russian-empire",
+      "track": "russian-legal-border",
+      "territorialModel": "mixed",
+      "evidenceDocumentIds": [
+        "doc-alaska-cession-1867-usdos-frus",
+        "doc-alaska-cession-ratification-exchange-1867-loc",
+        "doc-cliopatria-russian-empire-1864-1867",
+        "doc-fredrikshamn-treaty-1809-prlib",
+        "doc-finland-historical-boundary-maps-1909-rgia",
+        "doc-historical-basemaps-finland-1914",
+        "doc-shimoda-1855-avpri",
+        "doc-shimoda-ratifications-1856-mofa",
+        "doc-historical-basemaps-northern-kurils-1880"
+      ],
+      "reviewStatus": "geometry-verified",
+      "confidence": "low",
+      "coverageAnchorMonth": "1867-06",
+      "historicalDate": {
+        "original": "20 июня 1867 г. — обмен ратификациями",
+        "normalized": "1867-06-20",
+        "precision": "day",
+        "calendar": "gregorian"
+      },
+      "geometryFragmentIds": [
+        "frag-russian-empire-post-alaska-1867",
+        "frag-russian-empire-finland-component-1887-1917",
+        "frag-russian-empire-northern-kurils-1856-1875"
+      ],
+      "validThroughMonth": "1867-12",
+      "notes": "Bounded reconstruction anchored to the legal cession. The 1868–1869 archive supplies the next distinct state. The October handover does not alter this legal-border geometry. Uses the same independently corroborated Finland and northern Kuril components as adjacent imperial composites."
+    }
+  ]
+}

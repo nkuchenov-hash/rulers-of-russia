@@ -15,6 +15,7 @@ on:
       - 'scripts/territory-rusmap-smoke.mjs'
       - 'scripts/test-territory-chronology.mjs'
       - 'scripts/territory-mobile-accuracy-smoke.mjs'
+      - 'scripts/territory-render-fallback-smoke.mjs'
       - 'scripts/verify-live-territory-deploy.mjs'
       - 'scripts/test-live-territory-deploy.mjs'
       - 'scripts/serve-territory-smoke.mjs'
@@ -30,6 +31,7 @@ on:
       - 'scripts/territory-history-smoke.mjs'
       - 'scripts/test-territory-chronology.mjs'
       - 'scripts/territory-mobile-accuracy-smoke.mjs'
+      - 'scripts/territory-render-fallback-smoke.mjs'
       - 'scripts/verify-live-territory-deploy.mjs'
       - 'scripts/test-live-territory-deploy.mjs'
       - 'scripts/serve-territory-smoke.mjs'
@@ -52,7 +54,8 @@ jobs:
     if: >-
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    # Playwright 1.55 has no Chromium build for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Checkout proposed revision
@@ -131,7 +134,7 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright@1.55.0
-          # GitHub's ubuntu-latest image already provides Chromium's required
+          # GitHub's Ubuntu 24.04 image already provides Chromium's required
           # shared libraries (verified in the previous successful browser run).
           # --with-deps invokes apt update; an unavailable Ubuntu mirror can
           # consume the entire 25-minute job budget before any browser test.
@@ -156,6 +159,10 @@ jobs:
           done
           cat /tmp/territory-serve.log
           exit 1
+
+      - name: Verify historical navigation without a WebGL context
+        if: github.event_name != 'workflow_run'
+        run: node scripts/territory-render-fallback-smoke.mjs
 
       - name: Execute current territory in Chromium
         env:

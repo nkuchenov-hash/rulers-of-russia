@@ -33,3 +33,17 @@ export function parseTerritoryQueryDate(
     month: months.length ? boundedInteger(months[0], 1, 12) : null,
   };
 }
+
+// Replace the current entry while scrubbing. Other URL parameters and the
+// fragment belong to the page or caller and must survive date changes.
+export function territoryDateUrl(href: string, year: number, month: number): URL {
+  const url = new URL(href);
+  url.searchParams.set('year', String(year));
+  url.searchParams.set('month', String(month));
+  return url;
+}
+
+export function territoryMonthEnd(year: number, month: number): string {
+  const day = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return [String(year).padStart(4, '0'), String(month).padStart(2, '0'), String(day)].join('-');
+}

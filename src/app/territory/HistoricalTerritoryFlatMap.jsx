@@ -5,7 +5,7 @@ import {geoArea,geoCentroid,geoEquirectangular,geoGraticule,geoPath} from 'd3-ge
 import {isRussianWorldFeature,worldRussiaBackgroundIdentityKey} from './worldRussiaFeatureFilter.mjs';
 import {zoomFlatCameraAt,flatWheelZoomFactor} from './flatCameraZoom.mjs';
 import {visibleTerrainCopies} from './flatTerrainTiles.mjs';
-import {historicalGeometryCaveat} from './historicalGeometryCaveats.mjs';
+import {historicalGeometryCaveat,modernClaimDisclosure} from './historicalGeometryCaveats.mjs';
 
 const TWO_PI=Math.PI*2;
 const PALETTE=['#879477','#b49b79','#808d9a','#9d8b72','#809995','#a18b89','#8d929e'];
@@ -47,10 +47,11 @@ export function HistoricalTerritoryFlatMap({
   // changes. Show the same dated-source caveat on the flat map, not only in
   // the underlying geometry metadata. No replacement border is inferred.
   const staleSourceCaveat=historyLoading?null:historicalGeometryCaveat({year,month},historyState);
+  const claimDisclosure=historyLoading?null:modernClaimDisclosure({year,month},historyState);
   const proxyWarnings=[
-    (historyState?.forwardProxy||historyState?.displayForwardProxy)
+    historyState?.forwardProxy
       &&'контур перенесён из более позднего периода',
-    (historyState?.expiredProxy||historyState?.displayExpiredProxy)
+    historyState?.expiredProxy
       &&'контур использован после окончания периода источника',
   ].filter(Boolean);
   const contourStatusBase=historyLoading?'Загрузка границ'
@@ -64,6 +65,7 @@ export function HistoricalTerritoryFlatMap({
       :'Предварительная реконструкция History Core · пунктирная граница · точность не подтверждена';
   const contourStatus=[contourStatusBase,
     ...(hasHistoricalContour?proxyWarnings:[]),
+    ...(hasHistoricalContour&&claimDisclosure?[claimDisclosure.text]:[]),
     ...(hasHistoricalContour&&staleSourceCaveat?[staleSourceCaveat.desktop]:[]),
   ].join(' · ');
   // The full provenance caption can cover much of a 360px map. Keep its
@@ -74,6 +76,7 @@ export function HistoricalTerritoryFlatMap({
       ?lowConfidenceContour?'Внутренний аудит · низкая уверенность · пунктир':'Внутренний аудит · точность не подтверждена'
       :'Реконструкция · точность не подтверждена';
   const mobileProxyStatus=[...proxyWarnings,
+    ...(hasHistoricalContour&&claimDisclosure?[claimDisclosure.shortText]:[]),
     ...(hasHistoricalContour&&staleSourceCaveat?[staleSourceCaveat.mobile]:[]),
   ].map(warning=>` · ${warning}`).join('');
 
@@ -397,6 +400,7 @@ export function HistoricalTerritoryFlatMap({
       >
         <summary aria-label="Показать происхождение и достоверность исторической границы">О границе</summary>
         <p>{contourStatus}</p>
+        {claimDisclosure&&<p>{claimDisclosure.sources.map(source=><a key={source.label} href={source.url} target="_blank" rel="noopener noreferrer">[{source.label}]</a>)}</p>}
         <p>{worldYear===year?'Мировой срез соответствует выбранному году':'Мировой фон приблизительный и не соответствует точно выбранному году'}</p>
       </details>
     )}
