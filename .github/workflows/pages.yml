@@ -156,10 +156,38 @@ jobs:
           cat out/deploy.json
 
       - name: Upload Pages artifact
+        id: pages_upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
           name: github-pages-${{ github.run_attempt }}
+
+      - name: Verify uploaded Pages artifact is discoverable
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT_ID: ${{ steps.pages_upload.outputs.artifact_id }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]] || { echo '::error::Pages upload did not return an artifact ID'; exit 1; }
+          for attempt in $(seq 1 18); do
+            if response="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$ARTIFACT_NAME" -F per_page=100)"; then
+              if jq -e --arg name "$ARTIFACT_NAME" --arg id "$ARTIFACT_ID" '
+                [.artifacts[] | select(.name == $name)] as $matches |
+                ($matches | length) == 1 and
+                ($matches[0].id | tostring) == $id and
+                $matches[0].expired == false and $matches[0].size_in_bytes > 0
+              ' <<< "$response" >/dev/null; then
+                echo "Pages artifact $ARTIFACT_ID is discoverable in workflow run $GITHUB_RUN_ID."
+                exit 0
+              fi
+            fi
+            echo "Waiting for exact Pages artifact metadata ($attempt/18)..."
+            sleep 5
+          done
+          echo '::error::Uploaded Pages artifact was not discoverable by exact run, name and ID; refusing deployment.'
+          exit 1
 
       - name: Refuse superseded Pages deployment
         if: github.event_name == 'workflow_run'
