@@ -1,0 +1,90 @@
+name: Audit new Rusmap source versions
+
+on:
+  push:
+    branches:
+      - audit/rusmap-november30-20261204
+    paths:
+      - .github/workflows/audit-rusmap-source-versions.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and inspect dated candidates without changing production
+        run: |
+          mkdir -p tmp/rusmap-source-audit
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {summarizePolygonFailures} from './scripts/runivers-polygon-failure-diagnostics.mjs';
+          const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+          const pinned = JSON.parse(fs.readFileSync('public/data/territory/rusmap/state-muscovy.geojson','utf8'));
+          const date = value => typeof value === 'string' && /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value) ? value : null;
+          const scalar = value => typeof value === 'string' ? value.slice(0,160) :
+            typeof value === 'number' && Number.isFinite(value) ? value : null;
+          const files = ['state-rus.geojson','state-fragmentation.geojson','state-muscovy.geojson'];
+          const report = {checkedAt: new Date().toISOString(), source: 'https://rusmap.org/data/',
+            license: 'ODbL-1.0', independentGeographicAcceptance: false,
+            purpose: 'Candidate-source inventory, not historical validation or permission to publish',
+            datasets: []};
+          let failed = false;
+          for (const file of files) {
+            const url = new URL(file, report.source).href;
+            const result = {file,url,status:'unavailable'};
+            report.datasets.push(result);
+            try {
+              const res = await fetch(url,{headers:{Accept:'application/geo+json, application/json'},signal:AbortSignal.timeout(60000)});
+              if (!res.ok) throw new Error('HTTP '+res.status);
+              const bytes = Buffer.from(await res.arrayBuffer());
+              if (!bytes.length || bytes.length > 10_000_000) throw new Error('Unexpected size '+bytes.length);
+              result.sha256 = hash(bytes);
+              result.bytes = bytes.length;
+              const data = JSON.parse(bytes.toString('utf8'));
+              if(data.type !== 'FeatureCollection' || !Array.isArray(data.features) || !data.features.length ||
+                data.features.length > 500) throw new Error('Unexpected GeoJSON collection');
+              result.versionCount = data.features.length;
+              result.versions = data.features.map((feature,index) => {
+                const p = feature.properties ?? {};
+                const from = date(p.from), to = date(p.to);
+                const validType = ['Polygon','MultiPolygon'].includes(feature.geometry?.type);
+                const topology = validType ? summarizePolygonFailures(feature.geometry) : null;
+                const topologyOK = Boolean(topology && topology.polygons > 0 && topology.polygons === topology.validPolygons);
+                const datesOK = Boolean(from && (p.to == null || p.to === '' || to) &&
+                  (!to || Number(to.slice(0,4)) >= Number(from.slice(0,4))));
+                const geometryHash = validType ? hash(JSON.stringify(feature.geometry)) : null;
+                const previous = file === 'state-muscovy.geojson' ? pinned.features.filter(x =>
+                  x.properties.from === p.from && (p.oid == null || x.properties.oid === p.oid)) : [];
+                const comparison = previous.length === 1 ?
+                  (hash(JSON.stringify(previous[0].geometry)) === geometryHash ? 'identical-coordinates' : 'changed-coordinates') :
+                  previous.length > 1 ? 'ambiguous-previous-match' : 'not-in-pinned-source';
+                return {index,oid:scalar(p.oid),name:scalar(p.name),from,to,certainty:scalar(p.certainty),
+                  status:scalar(p.status),datesOK,topologyOK,topology,geometryHash,comparison,
+                  ohmRelations:[...new Set((JSON.stringify(p.sources ?? []).match(/ohm:relation\/\d+/g) ?? []))]};
+              });
+              result.status = result.versions.every(v => v.topologyOK && v.datesOK) ? 'candidate-structure-valid' : 'candidate-structure-failure';
+              if(result.status !== 'candidate-structure-valid') failed = true;
+            } catch(error) {
+              result.status = 'unavailable-or-invalid'; result.error = String(error.message).slice(0,250); failed = true;
+            }
+            console.log(file, result.status, result.versionCount ?? 0);
+          }
+          fs.writeFileSync('tmp/rusmap-source-audit/report.json',JSON.stringify(report,null,2)+'\n');
+          if(failed) process.exitCode = 1;
+          NODE
+      - name: Publish scalar diagnostics only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rusmap-source-version-audit
+          path: tmp/rusmap-source-audit/report.json
+          if-no-files-found: error
