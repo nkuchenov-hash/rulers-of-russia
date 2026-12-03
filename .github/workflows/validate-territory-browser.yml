@@ -54,7 +54,8 @@ jobs:
     if: >-
       github.event_name != 'workflow_run' ||
       github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    # Playwright 1.55 has no Chromium build for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Checkout proposed revision
@@ -133,7 +134,7 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright@1.55.0
-          # GitHub's ubuntu-latest image already provides Chromium's required
+          # GitHub's Ubuntu 24.04 image already provides Chromium's required
           # shared libraries (verified in the previous successful browser run).
           # --with-deps invokes apt update; an unavailable Ubuntu mirror can
           # consume the entire 25-minute job budget before any browser test.
